@@ -1,7 +1,8 @@
-# Static site: no build step, publish the folder as it is.
+# Static site. The build just copies the site into dist/, the folder this
+# Netlify project's dashboard settings publish.
 [build]
-  publish = "."
-  command = ""
+  command = "rm -rf dist && mkdir dist && cp -R index.html images dist/"
+  publish = "dist"
 
 [[headers]]
   for = "/*"
